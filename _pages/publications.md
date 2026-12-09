@@ -7,12 +7,16 @@ redirect_from:
   - /publications.html
 ---
 
-_Updated: 29 September 2026_ \
+_Updated: 9 December 2026_ \
 \* Asterisk indicates corresponding authorship.
 
 2026
 
-* Creon, A.; Scheer, T. E. S.; Reinke, P.; Rahmani, A.; Günther, S.; Niebling, S.; Schamoni-Kast, K.; Uetrecht, C.; Meents, A.; Chapman, H. N.; Sprenger, J.; **Lane, T. J.**\* (2026). [Statistical crystallography reveals an allosteric network in SARS-CoV-2 Mpro.](https://doi.org/10.1038/s42003-026-10127-w) _Commun Biol_ 9, 602.
+* Bielfeldt, S.; Chapman, H. N.; **Lane, T. J.**\* (2026). [Estimating Extrapolation Factors in Time-Resolved Crystallography.](https://arxiv.org/abs/2611.28961) _arXiv_ preprint 2611.28961.
+
+* Yang, C.; Yu, Q.; Cao, X.; Falke, S.; Nan, J.; Beale, E. V.; Chapman, H. N.; Zhong, D.; **Lane, T. J.**\* (2026). [The structures of two intermediates en route to DNA repair within a (6-4) photolyase.](https://doi.org/10.64898/2026.11.04.763790) _bioRxiv_ preprint 10.64898/2026.11.04.763790.
+
+* Creon, A.; Scheer, T. E. S.; Reinke, P.; Rahmani Mashhour, A.; Günther, S.; Niebling, S.; Schamoni-Kast, K.; Uetrecht, C.; Meents, A.; Chapman, H. N.; Sprenger, J.; **Lane, T. J.**\* (2026). [Statistical crystallography reveals an allosteric network in SARS-CoV-2 Mpro.](https://doi.org/10.1038/s42003-026-10127-w) _Commun Biol_ 9, 602.
 
 2025
 
@@ -27,7 +31,7 @@ its concurrent energy redistribution.](https://www.nature.com/articles/s41467-02
 
 * Stransky, M.; **Lane, T. J.**\*; Gorel, A.; Boutet, S.; Schlichting, I.\*; Mancuso, A. P.; Jurek, Z.; Ziaja, B.\* (2024). [Ionization by XFEL radiation produces distinct structure in liquid water.](https://doi.org/10.1038/s42005-024-01768-6) _Commun Phys_ 7, 281.
 
-* Fletcher, L. et al. (2024). [X-ray diffraction of metastable structures from supercooled liquid hydrogen.](https://doi.org/10.1038/s41598-024-67942-6) _Sci Rep_ 14, 17283.
+* Fletcher, L. B. et al. (2024). [X-ray diffraction of metastable structures from supercooled liquid hydrogen.](https://doi.org/10.1038/s41598-024-67942-6) _Sci Rep_ 14, 17283.
 
 * Reinke, P. Y. A.; Schubert, R.; et al.; **Lane, T. J.**\* (2024). [SARS-CoV-2 Mpro responds to oxidation by forming disulfide and NOS/SONOS bonds.](https://www.nature.com/articles/s41467-024-48109-3) _Nat Commun_ 15, 3827.
 
@@ -58,7 +62,7 @@ its concurrent energy redistribution.](https://www.nature.com/articles/s41467-02
     
 *   Srinivasan, V. et al. (2022). [Antiviral activity of natural phenolic compounds in complex at an allosteric site of SARS-CoV-2 papain-like protease.](https://www.nature.com/articles/s42003-022-03737-7) _Commun Biol_ 5, 805.
     
-*   Ladd-Parada, M. et al. (2022). [Following the Crystallization of Amorphous Ice after Ultrafast Laser Heating.](https://pubs.acs.org/doi/10.1021/acs.jpcb.1c10906) _J Phys Chem B_ 126, 2299.
+*   Ladd-Parada, M. et al. (2022). [Following the Crystallization of Amorphous Ice after Ultrafast Laser Heating.](https://pubs.acs.org/doi/10.1021/acs.jpcb.1c10906) _J Phys Chem B_ 126, 2299-2307.
     
 
 2021
@@ -101,7 +105,7 @@ its concurrent energy redistribution.](https://www.nature.com/articles/s41467-02
     
 *   Ratner, D.; Cryan, J. P.; **Lane, T. J.**; Li, S.; Stupakov, G. (2019). [Pump-Probe Ghost Imaging with SASE FELs.](https://journals.aps.org/prx/abstract/10.1103/PhysRevX.9.011045) _Phys Rev X_ 9, 011045.
     
-*   Ruddock, J. et al. (2019). [Simplicity beneath Complexity: Counting Molecular Electrons Reveals Transients and Kinetics of Photodissociation Reactions.](https://onlinelibrary.wiley.com/doi/abs/10.1002/anie.201902228) _Angew Chem_ 58, 6371-6375.
+*   Ruddock, J. M. et al. (2019). [Simplicity beneath Complexity: Counting Molecular Electrons Reveals Transients and Kinetics of Photodissociation Reactions.](https://onlinelibrary.wiley.com/doi/abs/10.1002/anie.201902228) _Angew Chem Int Ed_ 58, 6371-6375.
     
 *   Sierra, R. G.; Batyuk, A.; Sun, Z.; Aquila, A.; Hunter, M. S.; **Lane, T. J.**; Liang, M.; et al. (2019). [The Macromolecular Femtosecond Crystallography Instrument at the Linac Coherent Light Source.](https://journals.iucr.org/s/issues/2019/02/00/ig5073/) _J Synch Rad_ 26, 346-357.
     
@@ -126,10 +130,11 @@ its concurrent energy redistribution.](https://www.nature.com/articles/s41467-02
     
 *   Coquelle, N. et al. (2018). [Chromophore twisting in the excited state of a photoswitchable fluorescent protein captured by time-resolved serial femtosecond crystallography.](https://www.nature.com/articles/nchem.2853) _Nat Chem_ 10, 31-37.
     
+*   Shen, X.; Li, R. K.; Lundström, U.; **Lane, T. J.**; Reid, A. H.; Weathersby, S. P.; Wang, X. J. (2018). [Femtosecond mega-electron-volt electron microdiffraction.](https://www.sciencedirect.com/science/article/abs/pii/S030439911730195X) _Ultramicroscopy_ 184 pt. A, 172-176.
 
 2017
 
-*   Shen, X.; Li, R. K.; Lundström, U.; **Lane, T. J.**; Reid, A. H.; Weathersby, S. P.; Wang, X. J. (2017). [Femtosecond mega-electron-volt electron microdiffraction.](https://www.sciencedirect.com/science/article/abs/pii/S030439911730195X) _Ultramicroscopy_ 184 pt. A, 172-176.
+
     
 *   Herrmann, J. et al. (2017). [Environmental Calcium Controls Alternate Physical States of the Caulobacter Surface Layer.](https://www.cell.com/biophysj/fulltext/S0006-3495(17)30390-9) _Biophys J_ 112, 1841-1851.
     
@@ -152,16 +157,16 @@ its concurrent energy redistribution.](https://www.nature.com/articles/s41467-02
     
 *   Stan, C. A., Milathianaki, D., Laksmono, H., Sierra, R. G., McQueen, T. A., Messerschmidt, M., Williams, G. J.; Koglin, J. E.; **Lane, T. J.**; et al. (2016). [Liquid explosions induced by X-ray laser pulses.](https://www.nature.com/articles/nphys3779) _Nat Phys_ 12, 966-971.
     
-*   Damiani, D.; Dubrovin, M.; Gaponenko, I.; Kroeger, W.; **Lane, T. J.**; Mitra, A.; O’Grady, C.P.; Salnikov, A.; Sanchez-Gonzalez, A.; Schneider, D.; Yoon, C. H. (2016). [Linac Coherent Light Source data analysis using psana.](https://scripts.iucr.org/cgi-bin/paper?S1600576716004349) _J Appl Cryst_ 49, 672-679.
+*   Damiani, D.; Dubrovin, M.; Gaponenko, I.; Kroeger, W.; **Lane, T. J.**; Mitra, A.; O’Grady, C. P.; Salnikov, A.; Sanchez-Gonzalez, A.; Schneider, D.; Yoon, C. H. (2016). [Linac Coherent Light Source data analysis using psana.](https://scripts.iucr.org/cgi-bin/paper?S1600576716004349) _J Appl Cryst_ 49, 672-679.
     
 *   Mariani, V.; Morgan, A.; Yoon, C. H.; **Lane, T. J.**; White, T. A.; O’Grady, C.; et al. (2016). [OnDA: online data analysis and feedback for serial X-ray imaging.](https://journals.iucr.org/j/issues/2016/03/00/zf5001/) _J Appl Cryst_ 49, 1073-1080.
     
 
 2015
 
-*   Minitti, M. P.; Budarz, J. M.; Kirrander, A.; Robinson, J. S.; Ratner, D.; **Lane, T. J.**; Zhu, D.; Glownia, J.M.; Kozina, M.; Lemke, H. T.; Sikorski, M.; Feng, Y.; Nelson S.; Saita, K.; Stankus B.; Northey T.; Hastings, J. B.; Weber, P. M. (2015). [Imaging Molecular Motion: Femtosecond X-Ray Scattering of an Electrocyclic Chemical Reaction.](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.114.255501) _Phys Rev Lett_ 114, 255501.
+*   Minitti, M. P.; Budarz, J. M.; Kirrander, A.; Robinson, J. S.; Ratner, D.; **Lane, T. J.**; Zhu, D.; Glownia, J. M.; Kozina, M.; Lemke, H. T.; Sikorski, M.; Feng, Y.; Nelson, S.; Saita, K.; Stankus, B.; Northey, T.; Hastings, J. B.; Weber, P. M. (2015). [Imaging Molecular Motion: Femtosecond X-Ray Scattering of an Electrocyclic Chemical Reaction.](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.114.255501) _Phys Rev Lett_ 114, 255501.
     
-*   McGibbon, R. T.; Beauchamp, K. A.; Schwantes, C. R.; Wang, L.-P.; Hernandez, C. X.; Harrigan, M. P.; **Lane, T. J.**; Swails, J. M.; Pande, V. S. (2015). [MDTraj: a modern, open library for the analysis of molecular dynamics trajectories.](https://www.sciencedirect.com/science/article/pii/S0006349515008267) _Biophys J_ 109, 1528-1532.
+*   McGibbon, R. T.; Beauchamp, K. A.; Harrigan, M. P.; Klein, C.; Swails, J. M.; Hernández, C. X.; Schwantes, C. R.; Wang, L.-P.; **Lane, T. J.**; Pande, V. S. (2015). [MDTraj: a modern, open library for the analysis of molecular dynamics trajectories.](https://www.sciencedirect.com/science/article/pii/S0006349515008267) _Biophys J_ 109, 1528-1532.
     
 
 2014
@@ -179,7 +184,7 @@ its concurrent energy redistribution.](https://www.nature.com/articles/s41467-02
     
 *   **Lane, T. J.**;  Shukla, D.; Beauchamp, K. A.; Pande, V. S. (2013). [To milliseconds and beyond: challenges in the simulation of protein folding.](https://www.sciencedirect.com/science/article/abs/pii/S0959440X12001820?via=ihub) _Curr Opin Struct Biol_ 23, 58-65.
     
-*   Eastman, P.; Friedrichs, M. S.;  Chodera, J. C.; Radmer, R. J.; Bruns, C. M.; Ku, J. P.; Beauchamp, K. A.; **Lane, T. J.**; Wang, L.-P.; Shukla, D.; Tye, T; Houston, M.; Stich, T.; Klein, C.; Shirts, M. R.; Pande, V. S. (2013). [OpenMM 4: A Reusable, Extensible, Hardware Independent Library for High Performance Molecular Simulation.](https://pubs.acs.org/doi/10.1021/ct300857j) _J Chem Theory Comput_ 9, 461-469.
+*   Eastman, P.; Friedrichs, M. S.;  Chodera, J. C.; Radmer, R. J.; Bruns, C. M.; Ku, J. P.; Beauchamp, K. A.; **Lane, T. J.**; Wang, L.-P.; Shukla, D.; Tye, T.; Houston, M.; Stich, T.; Klein, C.; Shirts, M. R.; Pande, V. S. (2013). [OpenMM 4: A Reusable, Extensible, Hardware Independent Library for High Performance Molecular Simulation.](https://pubs.acs.org/doi/10.1021/ct300857j) _J Chem Theory Comput_ 9, 461-469.
     
 
 2012
@@ -207,11 +212,11 @@ its concurrent energy redistribution.](https://www.nature.com/articles/s41467-02
 
 2009
 
-*   Kett, P. J.; Casford, M. T.; Yang, A. Y.; **Lane, T. J.**; Johal, M. S.; Davies, P. B. (2009). [Structural Changes in a Polyelectrolyte Multilayer Assembly Investigated by Reflection Absorption Infrared Spectroscopy and Sum Frequency Generation Spectroscopy.](https://pubs.acs.org/doi/10.1021/jp807453w) _J Phys Chem B_ 113, 1559-1568.
+*   Kett, P. J. N.; Casford, M. T. L.; Yang, A. Y.; **Lane, T. J.**; Johal, M. S.; Davies, P. B. (2009). [Structural Changes in a Polyelectrolyte Multilayer Assembly Investigated by Reflection Absorption Infrared Spectroscopy and Sum Frequency Generation Spectroscopy.](https://pubs.acs.org/doi/10.1021/jp807453w) _J Phys Chem B_ 113, 1559-1568.
     
 
 2008
 
 *   **Lane, T. J.** et al. (2008). [Dual-Beam Polarization Interferometry Resolves Mechanistic Aspects of Polyelectrolyte Adsorption.](https://pubs.acs.org/doi/10.1021/la802496h) _Langmuir_ 24, 10633-10636.
     
-*   **Lane, T. J.** et al. (2008). [Ultrasonic Rheology of the Aqueous Phase of SDS Micellar Systems.](https://pubs.acs.org/doi/10.1021/ac800861s) _Anal Chem_ 80, 7840-7845.
+*   **Lane, T. J.** et al. (2008). [Quartz Resonator-Based Approach to Ultrasonic Rheology of a Mixed-Phase Micellar System.](https://pubs.acs.org/doi/10.1021/ac800861s) _Anal Chem_ 80, 7840-7845.
