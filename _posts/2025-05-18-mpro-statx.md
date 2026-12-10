@@ -22,7 +22,7 @@ We then mutated three of these residues and found striking effects:
 
  - One mutation (N214A) significantly weakened dimerization and crippled catalytic turnover.
  - A second (Q256A) modestly reduced both binding affinity and activity.
- - A third (S284A) had no measurable effect, but follow up crystallography work shows that the mutation does not significantly perturb the protein structure.
+ - A third (S284A) had no measurable effect, but follow-up crystallography work shows that the mutation does not significantly perturb the protein structure.
 
 Follow-up structural and biophysical data helped rationalize the outcomes: in the case of N214A, for example, we observed disruption of an H-bond network that normally stabilizes the oxyanion hole during catalysis.
 
@@ -35,7 +35,7 @@ conjecture that the analysis of many crystals will be a general way to determine
 dynamics of protein native states. While a dataset of thousands of crystals is extreme
 today, high-throughput crystallography is coming tomorrow: for example, the X-Chem
 beamline at Diamond Light Source is aiming to collect up to 5,000 datasets/day after their
-upgrade later this decade. Those resources are being martialed primarily for ligand
+upgrade later this decade. Those resources are being marshaled primarily for ligand
 screening – but our work demonstrates an entirely new and equally exciting application
 the community could and should prepare for.
 
