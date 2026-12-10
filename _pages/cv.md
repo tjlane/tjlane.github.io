@@ -8,7 +8,7 @@ redirect_from:
 
 {% include base_path %}
 
-[Download the PDF CV]({{ base_path }}/files/tjl_cv.pdf) · [Full publication list]({{ base_path }}/publications/)
+[Download a PDF]({{ base_path }}/files/tjl_cv.pdf) · [Full publication list]({{ base_path }}/publications/)
 
 Education
 ======

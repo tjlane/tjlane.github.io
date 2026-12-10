@@ -7,10 +7,10 @@ redirect_from:
   - /about.html
 ---
 
-I am a co-founder of the [Reciprocal Space Station](https://rs-station.github.io/), a project of the Open Molecular Software Foundation advancing structural biology software, and lead [the photobiology (PBIO) group](https://pbio.cfel.de) at the Deutsches Elektronen-Synchrotron, DESY. I am also a visiting associate research scientist in Mohammed AlQuraishi's laboratory at Columbia University. Previously, I was a principal scientist at CHARM Therapeutics and a staff scientist at the world's first hard X-ray free electron laser, the LCLS. During my PhD, I studied at Stanford under Vijay Pande and worked as part of the Folding@home team.
+I am a co-founder of the [Reciprocal Space Station](https://rs-station.github.io/), a project of the Open Molecular Software Foundation advancing structural biology software and lead [the photobiology (PBIO) group](https://pbio.cfel.de) at the Deutsches Elektronen-Synchrotron, DESY. I am currently on sabbatical in Mohammed AlQuraishi's laboratory at Columbia University. 
 
+Previously, I was a staff scientist at the world's first hard X-ray free electron laser, the LCLS. During my PhD, I studied at Stanford under Vijay Pande and worked as part of the Folding@home team.
 
-In 2026, I was awarded an [ERC Synergy Grant for SPARX](https://desy.de/desy_latest_news/2026/erc_synergy_sparx/index_eng.html), together with John Beale, Doeke Hekstra, and Guido Meier. The approximately EUR 9.2 million, six-year consortium project will develop electric-field perturbation crystallography to study proteins in action. My group's budgeted share is EUR 2.8 million, including institutional overheads.
 
 Research
 ======
@@ -24,8 +24,9 @@ On the hardware side, [my team at DESY](https://pbio.cfel.de) is working on deve
 
 1. time-resolved serial femtosecond crystallography (SFX) of photoactive proteins
 2. "statistical crystallography", where we extract allosteric and dynamical information from large numbers of crystals subjected to perturbation
+3. an [ERC Synergy Grant for SPARX](https://desy.de/desy_latest_news/2026/erc_synergy_sparx/index_eng.html), together with John Beale, Doeke Hekstra, and Guido Meier. The project will extend electric-field  crystallography to study proteins in action.
 
 
 Consulting
 ======
-In addition to expertise in frontier structural biology, I have industry experience developing corporate technical strategy, with a focus on the challenging but exciting intersection of machine learning and biology. [Reach out by email](mailto:photobio.consulting@gmail.com) to inquire.
+In addition to expertise in frontier structural biology, I have industry experience developing corporate technical strategy, with a focus on the challenging but exciting intersection of machine learning and biology. [Reach out by email](mailto:thomas.joseph.lane@gmail.com) to inquire.
