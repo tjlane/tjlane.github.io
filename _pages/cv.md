@@ -54,14 +54,14 @@ Visiting Positions
 
 Scholarship
 ======
-_Updated: 9 December 2026_
+_Updated: 14 December 2026_
 
-- Publications (including preprints): 77
-- arXiv/bioRxiv Preprints: 5
+- Publications (including preprints): 78
+- arXiv/bioRxiv Preprints: 6
 - Book Chapters: 1
 - Total Citations: 10,800+
 - H-index: 40
-- PI role in project: 14
+- PI role in project: 15
 - High Impact (Science or Nature): 6
 
 Funding

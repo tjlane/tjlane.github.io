@@ -7,10 +7,12 @@ redirect_from:
   - /publications.html
 ---
 
-_Updated: 9 December 2026_ \
+_Updated: 14 December 2026_ \
 \* Asterisk indicates corresponding authorship.
 
 2026
+
+* Zabelskii, D.; Lee, S. E.; et al.; **Lane, T. J.**\*; Chukhutsina, V. U.\* (2026). [Carotenoid ring rotation enables nonlinear feedback in cyanobacterial photoprotection.](https://doi.org/10.64898/2026.12.10.770769) _bioRxiv_ preprint 10.64898/2026.12.10.770769.
 
 * Bielfeldt, S.; Chapman, H. N.; **Lane, T. J.**\* (2026). [Estimating Extrapolation Factors in Time-Resolved Crystallography.](https://arxiv.org/abs/2611.28961) _arXiv_ preprint 2611.28961.
 
