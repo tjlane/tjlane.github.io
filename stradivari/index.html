@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171513">
+<meta name="robots" content="noindex,nofollow">
+<title>Stradivari — Lane Audio</title>
+<link rel="icon" href="wave.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="views/36.webp">
+<link rel="preload" as="font" href="bodoni-moda.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<main>
+<div class="floor"></div>
+<header>
+<div class="brand"><img src="wave.svg" alt="">Lane Audio</div>
+<button id="notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M8 3v4m7 3v4m-5 3v4"/></svg>Design details</button>
+</header>
+<div id="stage" tabindex="0" aria-label="3D speaker. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset.">
+<svg id="shadow" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><g><path id="cast"/><path id="soft"/><path id="foot"/></g></svg>
+<div id="object"><img id="still" src="views/36.webp" draggable="false" alt="Stradivari speaker with a walnut baffle and ends, angled cherry panels, and four black drivers"><canvas hidden></canvas></div>
+</div>
+<section id="copy">
+<div class="eyebrow">Floorstanding loudspeaker</div>
+<h1>Stradivari</h1>
+<div class="credit">Designed by Tim Lane</div>
+<div class="materials">
+<button data-mode="cherry" title="Inspect the cherry panels"><span class="swatch cherry"></span>Cherry</button>
+<button data-mode="walnut" title="Inspect the walnut baffle"><span class="swatch walnut"></span>Walnut</button>
+<button data-mode="black" title="Inspect the tweeter"><span class="swatch black"></span>Satin black</button>
+</div>
+</section>
+<div class="tools">
+<button id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="zoomOut" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 5v5h5"/></svg></button>
+</div>
+<footer>
+<div class="hint"><svg viewBox="0 0 32 24"><path d="M11 6C-1 8-3 17 15 17c20 0 18-9 6-11M12 13l4 4-4 4M16 3v8"/></svg>Drag to rotate</div>
+<nav aria-label="Camera views">
+<button data-mode="studio" aria-pressed="true">Studio</button>
+<button data-mode="front">Front</button>
+<button data-mode="side">Side</button>
+<button data-mode="rear">Rear</button>
+</nav>
+<button id="play" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="go" d="M7 4.8v14.4L19 12z"/><path class="pause" d="M8 5v14m8-14v14"/></svg><span>Auto-rotate</span></button>
+</footer>
+</main>
+<dialog aria-labelledby="heading">
+<button id="close" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<div class="eyebrow">Design details</div>
+<h2 id="heading">Stradivari</h2>
+<p>Tim Lane’s design pairs a broad, faceted front with a shallow cabinet. The baffle leans back five degrees on a wedge above the plinth.</p>
+<svg id="diagram" viewBox="0 0 340 212" aria-label="Cabinet front, side and overhead outlines" role="img">
+<g transform="translate(13 8)"><rect width="112" height="195" rx="1"/><path d="M6 0v195M15 0v195M24 0v195M33 0v195M79 0v195M88 0v195M97 0v195M106 0v195M6 4h100M6 191h100"/>
+<circle cx="56" cy="34" r="8" stroke="#e8bf7d" fill="#111111"/><circle cx="56" cy="56" r="14" fill="#111111"/><circle cx="56" cy="91" r="17" fill="#111111"/><circle cx="56" cy="154" r="17" fill="#111111"/></g>
+<g transform="translate(173 8) rotate(5)"><path d="M0 0h34v192H0zM0 4h34M0 188h34M34 163h15v29H34M0 26h-2v16h2M0 43h-2v26h2M0 76h-2v32h2M0 138h-2v32h2"/></g>
+<path d="M156 199l58 5h-58zM156 8v155" stroke-dasharray="3 3"/>
+<path d="M233 105Q225 97 233 89L273 79H291L331 89Q339 97 331 105L307 112H257Z M233 105V89M331 105V89M257 112V83M307 112V83"/>
+</svg>
+<dl>
+<div><dt>Cabinet height</dt><dd>1,219 mm</dd></div>
+<div><dt>Width</dt><dd>700 mm</dd></div>
+<div><dt>Depth</dt><dd>211 mm</dd></div>
+<div><dt>Rearward tilt</dt><dd>5°</dd></div>
+</dl>
+<p class="fine">Dimensions follow the prototype drawing and exclude the base and rear housing. Walnut covers the center baffle and rounded ends. The angled panels are cherry. All four drivers have a satin black finish. Trim and hardware are illustrative.</p>
+</dialog>
+<script type="module" src="studio.js"></script>
+</body>
+</html>
