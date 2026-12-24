@@ -10,13 +10,15 @@
 <link rel="preload" as="image" href="views/36.webp">
 <link rel="preload" as="font" href="bodoni-moda.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="crossover.css">
 </head>
 <body>
-<main>
+<main id="speaker">
 <div class="floor"></div>
 <header>
 <div class="brand"><img src="wave.svg" alt="">Lane Audio</div>
-<button id="notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M8 3v4m7 3v4m-5 3v4"/></svg>Design details</button>
+<div class="switcher" aria-label="Pages"><a href="#speaker" aria-current="page">Speaker</a><a href="#crossover">Crossover</a></div>
+<button id="notes" aria-label="Design details" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M8 3v4m7 3v4m-5 3v4"/></svg><span>Design details</span></button>
 </header>
 <div id="stage" tabindex="0" aria-label="3D speaker. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset.">
 <svg id="shadow" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><g><path id="cast"/><path id="soft"/><path id="foot"/></g></svg>
@@ -26,11 +28,27 @@
 <div class="eyebrow">Floorstanding loudspeaker</div>
 <h1>Stradivari</h1>
 <div class="credit">Designed by Tim Lane</div>
-<div class="materials">
-<button data-mode="cherry" title="Inspect the cherry panels"><span class="swatch cherry"></span>Cherry</button>
-<button data-mode="walnut" title="Inspect the walnut baffle"><span class="swatch walnut"></span>Walnut</button>
-<button data-mode="black" title="Inspect the tweeter"><span class="swatch black"></span>Satin black</button>
-</div>
+<div class="materials" role="group" aria-label="Panel finishes">
+<div class="finishHead"><label class="selectWrap">
+<select id="panels" aria-label="Choose panels to finish">
+<option value="0">Center baffle</option>
+<option value="all">All panels</option>
+<optgroup label="Angled front panels">
+<option value="1,2,3,4,5,6">All angled panels</option>
+<option value="1">Left · inner</option><option value="2">Left · middle</option><option value="3">Left · outer</option>
+<option value="4">Right · inner</option><option value="5">Right · middle</option><option value="6">Right · outer</option>
+</optgroup>
+<optgroup label="Rounded ends">
+<option value="7,8">Both ends</option><option value="7">Left end</option><option value="8">Right end</option>
+</optgroup>
+<optgroup label="Top and bottom"><option value="9,10">Top and bottom</option><option value="9">Top</option><option value="10">Bottom</option></optgroup>
+<optgroup label="Rear panels"><option value="11,12,13">All rear panels</option><option value="13">Rear · left</option><option value="12">Rear · center</option><option value="11">Rear · right</option></optgroup>
+</select></label><button id="resetFinish" title="Restore the original wood finishes">Restore</button></div>
+<div class="woodPicks">
+<button data-finish="1" aria-pressed="true"><span class="swatch walnut"></span>Walnut</button>
+<button data-finish="0" aria-pressed="false"><span class="swatch cherry"></span>Cherry</button>
+<button data-finish="2" aria-pressed="false"><span class="swatch black"></span>Black</button>
+</div></div>
 </section>
 <div class="tools">
 <button id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
@@ -52,10 +70,10 @@
 <button id="close" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <div class="eyebrow">Design details</div>
 <h2 id="heading">Stradivari</h2>
-<p>Tim Lane’s design pairs a broad, faceted front with a shallow cabinet. The baffle leans back five degrees on a wedge above the plinth.</p>
+<div class="detailBody"><div>
 <svg id="diagram" viewBox="0 0 340 212" aria-label="Cabinet front, side and overhead outlines" role="img">
 <g transform="translate(13 8)"><rect width="112" height="195" rx="1"/><path d="M6 0v195M15 0v195M24 0v195M33 0v195M79 0v195M88 0v195M97 0v195M106 0v195M6 4h100M6 191h100"/>
-<circle cx="56" cy="34" r="8" stroke="#e8bf7d" fill="#111111"/><circle cx="56" cy="56" r="14" fill="#111111"/><circle cx="56" cy="91" r="17" fill="#111111"/><circle cx="56" cy="154" r="17" fill="#111111"/></g>
+<circle cx="56" cy="34" r="8.3" stroke="#e8bf7d" fill="#111111"/><circle cx="56" cy="56" r="14" fill="#111111"/><circle cx="56" cy="91" r="17" fill="#111111"/><circle cx="56" cy="154" r="17.7" fill="#111111"/></g>
 <g transform="translate(173 8) rotate(5)"><path d="M0 0h34v192H0zM0 4h34M0 188h34M34 163h15v29H34M0 26h-2v16h2M0 43h-2v26h2M0 76h-2v32h2M0 138h-2v32h2"/></g>
 <path d="M156 199l58 5h-58zM156 8v155" stroke-dasharray="3 3"/>
 <path d="M233 105Q225 97 233 89L273 79H291L331 89Q339 97 331 105L307 112H257Z M233 105V89M331 105V89M257 112V83M307 112V83"/>
@@ -66,8 +84,82 @@
 <div><dt>Depth</dt><dd>211 mm</dd></div>
 <div><dt>Rearward tilt</dt><dd>5°</dd></div>
 </dl>
-<p class="fine">Dimensions follow the prototype drawing and exclude the base and rear housing. Walnut covers the center baffle and rounded ends. The angled panels are cherry. All four drivers have a satin black finish. Trim and hardware are illustrative.</p>
+<p class="fine">Cabinet dimensions exclude the plinth and rear crossover housing. Trim and hardware are illustrative.</p>
+</div>
+<div class="parts">
+<h3>Driver close-ups</h3>
+<button data-inspect="black"><span>Tweeter<small>Satori TW29TXN-B-8 · TeXtreme dome</small></span></button>
+<button data-inspect="midrange"><span>Midrange<small>AudioTechnology 18H52-06-13-SDKA</small></span></button>
+<button data-inspect="radiator"><span>Passive radiator<small>SEAS Prestige SP22R · H9945</small></span></button>
+<button data-inspect="woofer"><span>Woofer<small>PURIFI PTT8.0X08-NAB-02</small></span></button>
+<p>The midrange and passive radiator share an <strong>18 L sealed chamber</strong>. The woofer has a separate <strong>75 L enclosure</strong>.</p>
+<div class="woodlinks"><button data-inspect="walnut">Inspect baffle</button><button data-inspect="cherry">Inspect side panels</button></div>
+</div></div>
 </dialog>
+<section id="crossover" aria-label="Crossover simulation" hidden>
+ <header>
+  <div class="brand"><img src="wave.svg" alt="">Lane Audio</div>
+  <div class="switcher" aria-label="Pages"><a href="#speaker">Speaker</a><a href="#crossover" aria-current="page">Crossover</a></div>
+  <button id="resetSim" type="button" aria-label="Reset simulation"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 5v5h5"/></svg><span>Reset</span></button>
+ </header>
+ <div class="lab">
+  <div class="overline">Stradivari &nbsp;/&nbsp; Three-way passive</div>
+  <div class="intro"><h1>Crossover</h1><p>A first-pass electrical model with ideal 8 Ω loads. Measure the drivers in this cabinet before choosing parts.</p></div>
+  <div class="workbench">
+   <div class="graphBox">
+    <div class="plotTitle">
+     <div class="modes" role="group" aria-label="Graph"><button id="levelTab" aria-pressed="true">Response</button><button id="loadTab" aria-pressed="false">Impedance</button></div>
+     <label class="tick"><input type="checkbox" id="speech" checked>Speech band</label>
+    </div>
+    <div id="plot" tabindex="0" role="slider" aria-label="Inspect frequency in hertz" aria-valuemin="20" aria-valuemax="20000" aria-valuenow="1000"></div>
+    <div id="legend"></div>
+    <div class="bandNote" id="reading"></div>
+   </div>
+   <div class="settings">
+    <h2>Filter settings</h2>
+    <div id="inputs"></div>
+    <label class="tick"><input type="checkbox" id="reverse">Reverse midrange polarity</label>
+    <p class="help">The angle is relative to the baffle normal. Positive angles move toward the tweeter.</p>
+   </div>
+  </div>
+  <div class="technical">
+   <div class="schematicHead"><h2>Passive network</h2><div class="downloads"><button id="csv">Response CSV</button><button id="spice">SPICE file</button></div></div>
+   <p>Each branch connects across the same amplifier output. Select a branch to see its circuit and calculated component values.</p>
+   <div class="modes" id="branch" role="group" aria-label="Circuit branch">
+    <button aria-pressed="true">Woofer</button><button aria-pressed="false">Midrange</button><button aria-pressed="false">Tweeter</button>
+   </div>
+   <div id="device"></div>
+   <div class="circuitScroll"><div id="diagramXO"></div></div>
+   <div id="values"></div>
+   <p class="help" id="padNote"></p>
+  </div>
+  <div class="notesArea">
+   <div>
+    <h2>What the model assumes</h2>
+    <p>Each edge uses a fourth-order Linkwitz–Riley prototype with a 24 dB/octave roll-off. A low-pass to band-pass transformation sets both midrange edges. Each adjacent pair is down 6 dB at its split before level adjustments.</p>
+    <p>The curves use flat driver sensitivities and add complex amplitudes, including phase from the filters and vertical spacing. The midrange sits 140 mm below the tweeter and 612 mm above the woofer. Acoustic centers are assumed flush with the baffle. The model omits directivity, diffraction, room effects, box response and component losses.</p>
+    <p>The shaded 300–3,400 Hz region marks the traditional telephone speech band. Speech also contains energy outside this range. The chart shows relative output, referenced to the woofer’s nominal level.</p>
+   </div>
+   <div>
+    <h2>Before building</h2>
+    <p>The 18 L sealed chamber couples the AudioTechnology midrange to the SEAS SP22R passive radiator. The radiator has no electrical connection. The PURIFI woofer uses a separate 75 L enclosure.</p>
+    <p>Measure each driven unit’s magnitude and phase with a common timing reference, plus its complex impedance in the finished cabinet. Include the radiator’s output, check woofer loading and tuning, and confirm the intended listening axis. Use these measurements to refine the network and check amplifier load, excursion and power handling.</p>
+    <p>Starting sensitivities at 2.83 V and 1 m are 86.4 dB for the woofer and 93.5 dB for the tweeter. The adjustable 92 dB midrange estimate comes from the related SDKA-LR variant. Verify it on the installed SDKA.</p>
+   </div>
+  </div>
+  <div class="references">References
+    <a href="https://purifi-audio.com/web/content/10875?download=true" rel="noopener" target="_blank">PURIFI</a>
+    <a href="https://audiotechnology.dk/files/datasheet/18_h_52_06_13_sdka-lr_cquenze_m.pdf" rel="noopener" target="_blank">AudioTechnology LR</a>
+    <a href="https://sbacoustics.com/products/tw29txn-b-8" rel="noopener" target="_blank">Satori</a>
+    <a href="https://www.ranecommercial.com/legacy/pdf/ranenotes/Linkwitz_Riley_Crossovers_Primer.pdf" rel="noopener" target="_blank">Linkwitz–Riley</a>
+    <a href="https://www.itu.int/dms_pubrec/itu-t/rec/p/T-REC-P.342-200906-I%21%21SUM-HTM-E.htm" rel="noopener" target="_blank">Speech band</a>
+  </div>
+ </div>
+</section>
+
+<script src="finishes.js"></script>
+<script src="filters.js"></script>
+<script src="crossover.js"></script>
 <script type="module" src="studio.js"></script>
 </body>
 </html>

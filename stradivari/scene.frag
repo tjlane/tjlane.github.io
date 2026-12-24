@@ -4,6 +4,9 @@ in vec3 P,N;
 flat in float M,AO;
 uniform vec3 eye;
 uniform sampler2D wood,walnut;
+// Center, three facets per side, two end caps, top, base and three back panels.
+uniform int options[14];
+uniform int passMode;
 out vec4 color;
 const vec3 warm=vec3(1.,.92,.81);
 const vec3 cool=vec3(.84,.90,1.);
@@ -37,11 +40,22 @@ void main(){
  float gleam=spot(R,vec3(-.72,.8,.68),9.)+spot(R,vec3(.7,.6,.58),16.)*.43;
  float light=.4+.59*key+.32*fill+.12*h;
  vec3 c=vec3(.035);
+ if(passMode==3&&m!=1&&m!=2&&m!=14){color=vec4(0.,0.,0.,1.);return;}
  if(m==1||m==2||m==14){
    vec2 uv=vec2(.5+p.x/715.,.03+.94*p.y/1219.);
    if(p.z<0.)uv.x=1.-uv.x;
    if(m==2&&abs(n.y)>.45)uv=vec2(.5+p.x/720.,.36+p.z/1160.);
-   bool dark=m==14||(m==1&&p.z>103.&&abs(p.x)<=145.1);
+   float ax=abs(p.x);
+   int panel=0;
+   if(m==14)panel=p.x<0.?7:8;
+   else if(m==2)panel=p.y>600.?9:10;
+   else if(p.z<0.)panel=ax<=58.?12:(p.x<0.?11:13);
+   else if(ax>145.1)panel=(p.x<0.?1:4)+(ax<=204.?0:(ax<=257.?1:2));
+   if(passMode==3){color=vec4(vec3(float(panel+1)*16./255.),1.);return;}
+   int finish=options[panel];
+   if(passMode==1)finish=(panel==0||panel==7||panel==8)?0:1;
+   if(passMode==2)finish=2;
+   bool dark=finish==1;
    if(m==14){
       float arch=atan((p.z-9.)/55.,(abs(p.x)-306.)/44.);
       uv.x=(p.x>0.?.82:.18)+arch*.075;
@@ -52,7 +66,7 @@ void main(){
    float shade=.73+.31*h+.07*sin(h*3.14);
    float gloss=gleam*.22+rim*.24+F*.145+spot(R,vec3(-1.,.04,.63),15.)*.08;
    if(p.z>90.){
-     vec4 d=length(vec2(0.))+vec4(length(p.xy-vec2(0.,1009.)),length(p.xy-vec2(0.,869.)),length(p.xy-vec2(0.,647.)),length(p.xy-vec2(0.,257.)))-vec4(51.,86.,109.,107.);
+     vec4 d=length(vec2(0.))+vec4(length(p.xy-vec2(0.,1009.)),length(p.xy-vec2(0.,869.)),length(p.xy-vec2(0.,647.)),length(p.xy-vec2(0.,257.)))-vec4(51.9,86.,109.,110.5);
      float ds=min(min(d.x,d.y),min(d.z,d.w));shade*=.52+.48*smoothstep(-2.,7.,ds);
      if(abs(p.x)>145.)shade*=.93;
    }
@@ -70,7 +84,10 @@ void main(){
      c+=gloss*.63*warm+.046*sweep*h*warm;
      if(m==14)c+=warm*.084*boxlight(R.x-.24,.095,.22)*sat(R.z*3.);
    }
-   c+=grain*.024;
+   if(finish==2){
+     c=vec3(.125,.123,.125)*(.22+light*.78)*shade+.61*gloss*warm;
+     c+=vec3(.025,.023,.02)*h*sweep+grain*.012;
+   }else c+=grain*.024;
  }else if(m==4){
    // Binding posts on the crossover box
    float level=env(R)*.72+.19+key*.24;
@@ -91,7 +108,7 @@ void main(){
    else if(m==6||m==12||m==13){
      float dy=p.y>760.?p.y-869.:(p.y>490.?p.y-647.:p.y-257.);
      vec2 t=vec2(p.x,dy);float r=length(t),a=atan(dy,p.x);
-     float rad=p.y>760.?57.:(p.y>490.?77.:77.);
+     float rad=p.y>760.?57.:(p.y>490.?77.:82.5);
      float q=r/rad;
      float l=.5+.5*cos(a+1.);
      if(m==6){k=.071+.17*l+.04*(1.-q)-.084*pow(q,5.);s=0.;}

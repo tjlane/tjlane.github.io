@@ -31,9 +31,9 @@ export function build(){
   add(new T.TorusGeometry(r,t,10,segments),m,x,y,z,0,0,occ)
  }
  function disk(x,y,r,z,m,occ=1,n=128,rot=0){add(new T.CircleGeometry(r,n),m,x,y,z,0,rot,occ)}
- function fasteners(x,y,r,z,count,size,bright=false){
+ function fasteners(x,y,r,z,count,size,bright=false,phase=pi/count){
   for(let i=0;i<count;i++){
-    const a=2*pi*i/count+pi/count, xx=x+cos(a)*r, yy=y+sin(a)*r;
+    const a=2*pi*i/count+phase, xx=x+cos(a)*r, yy=y+sin(a)*r;
     disk(xx,yy,size*1.24,z+.1,'shadow',1,20);
     turn(xx,yy,[[size,z+.2],[size*.9,z+1.05],[size*.61,z+1.2],[0,z+1.2]],bright?'gold':'steel',.84,20);
     disk(xx,yy,size*.52,z+1.25,'shadow',1,6,a)
@@ -86,20 +86,38 @@ export function build(){
  }
  // Drive units and passive radiator
  origin=cabinet.clone().multiply(new T.Matrix4().makeTranslation(0,H,105.5));
- function frame(y,r,w,finish,count){
-   turn(0,y,[[r+2,.2],[r,1.3],[r-.8,3.8],[r-2.4,5.4],[r-3.1,5.7],[r-w+1,5.7],[r-w,5],[r-w-2,2]],finish);
-   round(0,y,r+1,1.1,1.3,'rubber',.57);
-   round(0,y,r-3.5,5.65,.48,finish==='gold'?'gold':'steel');
+ // Radii refer to the outside edge of the flange, including its perimeter bead.
+ function frame(y,r,w,count,boltRadius=r-w*.52,phase=pi/count,size=3.85){
+   turn(0,y,[[r,.2],[r-.65,1.3],[r-1,3.8],[r-2.4,5.4],[r-3.1,5.7],[r-w+1,5.7],[r-w,5],[r-w-2,2]],'plate');
+   round(0,y,r-.65,.9,.65,'rubber',.57);
+   round(0,y,r-2,4.95,.35,'steel');
    round(0,y,r-w+.5,5.25,.9,'shadow');
-   fasteners(0,y,r-w*.52,5.9,count,r>60?3.85:3.25,finish==='gold');
+   fasteners(0,y,boltRadius,5.9,count,size,false,phase);
  }
- frame(-210,50,15,'plate',6);
- turn(0,-210,[[36,4],[34,5.5],[32,5.7],[30,5.2],[24,2.2],[20,1.7],[16,2.4],[0,2.4]],'black',1.15);
- round(0,-210,31,5.35,.65,'plate');round(0,-210,16,3,2.2,'rubber');
- turn(0,-210,Array.from({length:29},(_,i)=>[14*cos(i*pi/56),3+11*sin(i*pi/56)]),'mesh',1.3);
- round(0,-210,14,3.4,.6,'plate');
- for(let [y,r,w,passive] of [[-350,85,14,false],[-572,108,14,true],[-962,106,15,false]]){
-   frame(y,r,w,'plate',8);
+ // Satori TW29TXN-B-8. Six faceplate fasteners on a 92 mm pitch circle.
+ frame(-210,51.9,12,6,46,0,3.3);
+ turn(0,-210,[[41,4],[40,5.5],[38,5.7],[31,5.7],[24,3.2],[21.5,2.6],[16,2.4],[0,2.4]],'black',1.15);
+ round(0,-210,22,2.9,.65,'plate');round(0,-210,16,3,1.65,'rubber');
+ turn(0,-210,Array.from({length:29},(_,i)=>[14.5*cos(i*pi/56),3+11*sin(i*pi/56)]),'mesh',1.3);
+ round(0,-210,14.5,3.4,.6,'plate');
+ fasteners(0,-210,29,5.65,3,3.1,false,pi/6);
+ // Curved guard strips meet in pairs at the rim, leaving the center open.
+ for(let i=0;i<3;i++){
+   const a=i*2*pi/3;
+   const end=new T.Vector3(1.15,28.5,5.7);
+   const point=new T.Vector3(-1.15,28.5,5.7);
+   const axis=new T.Vector3(0,0,1);
+   const toNext=v=>v.applyAxisAngle(axis,-2*pi/3);
+   const bow=new T.CatmullRomCurve3([
+     end,new T.Vector3(1.15,21,10.5),new T.Vector3(2.6,12,14.2),
+     new T.Vector3(7.8,4.5,15.5),
+     toNext(new T.Vector3(-2.6,12,14.2)),toNext(new T.Vector3(-1.15,21,10.5)),toNext(point)
+   ]);
+   add(new T.TubeGeometry(bow,52,1.13,10,false),'plate',0,-210,0,0,a,1.34);
+ }
+ // AudioTechnology midrange, SEAS passive radiator and PURIFI woofer.
+ for(let [y,r,w,passive,count,bolt] of [[-350,86,15,false,6,78],[-572,109,15,true,8,101],[ -962,110.5,14,false,8,105]]){
+   frame(y,r,w,count,bolt);
    const R=r-w-1,b=passive?16:13;
    turn(0,y,Array.from({length:25},(_,i)=>[R-b*.5+b*.5*cos(i*pi/24),3+b*.58*sin(i*pi/24)]),'rubber');
    const c=R-b;
@@ -107,7 +125,7 @@ export function build(){
    turn(0,y,Array.from({length:33},(_,i)=>{let t=1-i/32;return [t*c,0.4+(passive?1.5:3.4)*t*t]}),passive?'flat':'cone');
    round(0,y,c,3,.95,'black',.7);
    if(!passive){
-    const d=c*.39;
+    const d=y===-350?25.5:c*.39;
     turn(0,y,Array.from({length:25},(_,i)=>[d*cos(i*pi/48),1.4+9*sin(i*pi/48)]),'mesh');
     round(0,y,d,1.5,.9,'rubber');
    }
