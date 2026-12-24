@@ -2,20 +2,26 @@
 // All three branches terminate in nominal 8 ohm resistors. The SP22R has no coil.
 const Network = (() => {
   const R = 8, tau = 2 * Math.PI;
-  // Starting with a series arm, these four ladder coefficients synthesize
-  // H(p) = 1/(1 + sqrt(2)p + p²)². The two LC pairs load each other.
-  const g = [4*Math.SQRT2/3, 9/(4*Math.SQRT2), 2*Math.SQRT2/3, 1/(2*Math.SQRT2)];
+  // Starting with a series arm, these normalized ladder coefficients synthesize
+  // LR2: H(p)=1/(1+p)²; LR4: H(p)=1/(1+sqrt(2)p+p²)².
+  // The components in each ladder load one another.
+  const prototypes = {
+    2: [2, 1/2],
+    4: [4*Math.SQRT2/3, 9/(4*Math.SQRT2), 2*Math.SQRT2/3, 1/(2*Math.SQRT2)]
+  };
   const names = ['woofer', 'midrange', 'tweeter'];
   const dB = a => 20 * Math.log10(Math.max(a, 1e-15));
 
   function design({
     low = 300, high = 2600, midPad = 5.6, highPad = 7.1,
-    midSens = 92, angle = 0, reverse = false
+    midSens = 92, angle = 0, order = 2, reverse = order === 2
   } = {}) {
     if (![low, high, midPad, highPad, midSens, angle].every(Number.isFinite) ||
         low <= 0 || high <= low || midPad < 0 || highPad < 0) {
       throw new RangeError('Use finite values, ordered positive frequencies and nonnegative attenuation.');
     }
+    if (order !== 2 && order !== 4) throw new RangeError('Use a second- or fourth-order Linkwitz–Riley filter.');
+    const g = prototypes[order];
     const lo = tau*low, hi = tau*high, bd = hi-lo;
     const trims = [0, midPad, highPad];
     const sensitivity = [86.4, midSens, 93.5];
@@ -59,7 +65,7 @@ const Network = (() => {
         // complete ladder backwards to obtain the source voltage and current.
         // Working with reactances/susceptances avoids singularities at midband.
         let vr = 1, vi = 0, ir = 1, ii = 0;
-        for (let j=3; j>=0; j--) {
+        for (let j=g.length-1; j>=0; j--) {
           const b = g[j]*x[k];
           if (j%2) { ir -= b*vi; ii += b*vr; }
           else     { vr -= b*ii; vi += b*ir; }
@@ -84,7 +90,7 @@ const Network = (() => {
 
     function spice() {
       const lines = [
-        'Stradivari - ideal 3-way passive crossover, ' + low + ' Hz / ' + high + ' Hz',
+        'Stradivari - ideal LR' + order + ' 3-way passive crossover, ' + low + ' Hz / ' + high + ' Hz',
         '* AC 1 V source, ideal parts, resistive 8 ohm loads. No acoustic model.',
         '* Nominal driver voltages are measured from the output nodes to ground.',
         '* Midrange polarity in the acoustic sum: ' + (reverse ? 'reversed' : 'normal') +
@@ -99,7 +105,7 @@ const Network = (() => {
         stages.forEach(({L,C},j) => {
           const arm = tag + (j+1);
           const series = j%2 === 0;
-          const next = series ? (j === 0 ? tag+'_a' : last) : '0';
+          const next = series ? (j === stages.length-2 ? last : tag+'_a'+j) : '0';
           const join = series && L && C ? tag+'_lc'+(j+1) : next;
           if (L) lines.push('L'+arm+' '+node+' '+join+' '+number(L*1e-3));
           if (C) lines.push('C'+arm+' '+(series && L ? join : node)+' '+next+' '+number(C*1e-6));
@@ -115,7 +121,7 @@ const Network = (() => {
         '.print ac vdb(woofer) vdb(midrange) vdb(tweeter)', '.end', '');
       return lines.join('\n');
     }
-    return {branches, at, spice};
+    return {branches, at, spice, order, reverse};
   }
 
   return {design};

@@ -117,8 +117,12 @@
    </div>
    <div class="settings">
     <h2>Filter settings</h2>
+    <div id="filterOrder" class="modes orderModes" role="group" aria-label="Electrical filter order">
+     <button data-order="2" aria-pressed="true">2nd · 12 dB/oct</button><button data-order="4" aria-pressed="false">4th · 24 dB/oct</button>
+    </div>
+    <p id="orderHelp" class="help"></p>
     <div id="inputs"></div>
-    <label class="tick"><input type="checkbox" id="reverse">Reverse midrange polarity</label>
+    <label class="tick"><input type="checkbox" id="reverse" checked>Reverse midrange polarity</label>
     <p class="help">The angle is relative to the baffle normal. Positive angles move toward the tweeter.</p>
    </div>
   </div>
@@ -136,7 +140,8 @@
   <div class="notesArea">
    <div>
     <h2>What the model assumes</h2>
-    <p>Each edge uses a fourth-order Linkwitz–Riley prototype with a 24 dB/octave roll-off. A low-pass to band-pass transformation sets both midrange edges. Each adjacent pair is down 6 dB at its split before level adjustments.</p>
+    <p id="orderAssumption"></p>
+    <p>A low-pass to band-pass transformation sets both midrange edges. Each adjacent pair is down 6 dB at its split before level adjustments. Reversing the midrange aligns the adjacent branches at the splits for LR2 on the baffle normal; LR4 uses normal polarity. These are electrical targets, not guaranteed acoustic slopes.</p>
     <p>The curves use flat driver sensitivities and add complex amplitudes, including phase from the filters and vertical spacing. The midrange sits 140 mm below the tweeter and 612 mm above the woofer. Acoustic centers are assumed flush with the baffle. The model omits directivity, diffraction, room effects, box response and component losses.</p>
     <p>The shaded 300–3,400 Hz region marks the traditional telephone speech band. Speech also contains energy outside this range. The chart shows relative output, referenced to the woofer’s nominal level.</p>
    </div>

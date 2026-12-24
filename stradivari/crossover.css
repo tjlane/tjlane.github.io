@@ -65,3 +65,5 @@
 #diagramXO{min-width:595px}#crossover h2{font-size:1.14rem}
 }
 @media(max-width:590px){#inputs{grid-template-columns:1fr}#inputs input{margin:0 0 6px;height:27px}#legend i{width:7px}#legend strong{font-weight:550}}
+
+.orderModes{display:flex;margin-top:14px;gap:3px}.orderModes button{flex:1;padding:8px 6px;white-space:nowrap;font-size:.81rem}

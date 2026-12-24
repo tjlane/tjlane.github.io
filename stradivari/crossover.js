@@ -12,7 +12,7 @@ const fields=[
 const colors=['#eda077','#7bcbbc','#9fb7ff','#fff0cc'];
 const names=['Woofer','Midrange','Tweeter','Sum'];
 const fmt=f=>f>=1000?Number((f/1000).toFixed(2))+'k':Math.round(f);
-let model,params,points,kind=0,branch=0,freq=1000;
+let model,params,points,kind=0,branch=0,freq=1000,order=2;
 const log=Math.log10;
 const rel=f=>log(f/20)/3;
 const minmax=(a,x,b)=>Math.min(b,Math.max(a,x));
@@ -29,7 +29,10 @@ function svg(parent,tag,attr={},content=''){
  return el;
 }
 function solve(){
- params={reverse:$('#reverse').checked};
+ params={order,reverse:$('#reverse').checked};
+ document.querySelectorAll('#filterOrder button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.order)===order));
+ $('#orderHelp').textContent=order===2?'Linkwitz–Riley LR2 · Reverse midrange polarity for nominal aligned summation.':'Linkwitz–Riley LR4 · Normal midrange polarity is the nominal starting point.';
+ $('#orderAssumption').textContent='Each edge uses a '+(order===2?'second-order Linkwitz–Riley prototype with a 12 dB/octave roll-off. Eight reactive components in total: two each for the woofer and tweeter, four for the midrange.':'fourth-order Linkwitz–Riley prototype with a 24 dB/octave roll-off. Sixteen reactive components in total: four each for the woofer and tweeter, eight for the midrange.');
  fields.forEach(([k,,,,step,,unit])=>{
   const v=Number($('#'+k).value);
   params[k]=v;
@@ -125,6 +128,10 @@ $('#levelTab').onclick=()=>changeGraph(0);
 $('#loadTab').onclick=()=>changeGraph(1);
 $('#speech').onchange=graph;
 $('#reverse').onchange=solve;
+document.querySelectorAll('#filterOrder button').forEach(b=>b.onclick=()=>{
+ const next=Number(b.dataset.order);
+ if(next!==order){order=next;$('#reverse').checked=order===2;solve()}
+});
 $('#inputs').oninput=solve;
 const branchButtons=[...document.querySelectorAll('#branch button')];
 branchButtons.forEach((b,i)=>b.onclick=()=>{branch=i;circuit()});
@@ -152,7 +159,7 @@ function circuit(){
  const fmt=n=>Number(n.toPrecision(4));
  let table='';
  stages.forEach(({L,C},i)=>{
-  const series=i%2===0,types=[...(L?['L']:[]),...(C?['C']:[])],start=i<2?23:266,end=i<2?266:509;
+  const series=i%2===0,types=[...(L?['L']:[]),...(C?['C']:[])],start=i<2?23:266,end=stages.length===2?509:i<2?266:509;
   const lineValues=[];
   let prev=start;
   types.forEach((type,k)=>{
@@ -188,15 +195,15 @@ function download(name,body,type){
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([body],{type}));
  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
 }
-$('#spice').onclick=()=>download('Stradivari-'+params.low+'-'+params.high+'.cir',model.spice(),'text/plain');
+$('#spice').onclick=()=>download('Stradivari-LR'+params.order+'-'+params.low+'-'+params.high+'.cir',model.spice(),'text/plain');
 $('#csv').onclick=()=>{
- const out=['frequency_Hz,woofer_dB,midrange_dB,tweeter_dB,sum_dB,impedance_ohm,phase_deg,low_Hz,high_Hz,mid_pad_dB,tweeter_pad_dB,mid_sensitivity_dB,angle_deg,mid_reversed'];
- for(const p of points)out.push([...[p.f,...p.levels,p.sum,p.z,p.phase].map(v=>v.toFixed(5)),params.low,params.high,params.midPad,params.highPad,params.midSens,params.angle,Number(params.reverse)].join(','));
- download('Stradivari-response.csv',out.join('\r\n'),'text/csv')
+ const out=['frequency_Hz,woofer_dB,midrange_dB,tweeter_dB,sum_dB,impedance_ohm,phase_deg,low_Hz,high_Hz,mid_pad_dB,tweeter_pad_dB,mid_sensitivity_dB,angle_deg,mid_reversed,filter_order'];
+ for(const p of points)out.push([...[p.f,...p.levels,p.sum,p.z,p.phase].map(v=>v.toFixed(5)),params.low,params.high,params.midPad,params.highPad,params.midSens,params.angle,Number(params.reverse),params.order].join(','));
+ download('Stradivari-LR'+params.order+'-response.csv',out.join('\r\n'),'text/csv')
 };
 $('#resetSim').onclick=()=>{
  fields.forEach(([k,,,,,initial])=>$('#'+k).value=initial);
- $('#speech').checked=true;$('#reverse').checked=false;branch=0;freq=1000;solve();changeGraph(0)
+ order=2;$('#speech').checked=true;$('#reverse').checked=true;branch=0;freq=1000;solve();changeGraph(0)
 };
 window.addEventListener('showcrossover',graph);
 new ResizeObserver(graph).observe(plot);
