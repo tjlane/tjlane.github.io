@@ -123,6 +123,13 @@ const Finishes = (() => {
     canvas.width = 0;
     return url;
   }
-  return {asset, render};
+  // Use the same per-pixel material IDs as the compositing pass.
+  async function pick(index, u, v, baseURL) {
+    if (!(u >= 0 && u < 1 && v >= 0 && v < 1)) return -1;
+    const {labels, width, height} = await frame(index,baseURL);
+    const label = labels[Math.floor(v*height)*width+Math.floor(u*width)];
+    return label >= 1 && label <= defaults.length ? label-1 : -1;
+  }
+  return {asset, render, pick};
 })();
 window.Finishes = Finishes;

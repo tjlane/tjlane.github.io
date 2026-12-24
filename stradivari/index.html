@@ -20,7 +20,7 @@
 <div class="switcher" aria-label="Pages"><a href="#speaker" aria-current="page">Speaker</a><a href="#crossover">Crossover</a></div>
 <button id="notes" aria-label="Design details" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M8 3v4m7 3v4m-5 3v4"/></svg><span>Design details</span></button>
 </header>
-<div id="stage" tabindex="0" aria-label="3D speaker. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset.">
+<div id="stage" tabindex="0" aria-label="3D speaker. Tap or click a wood panel to cycle its finish. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset.">
 <svg id="shadow" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><g><path id="cast"/><path id="soft"/><path id="foot"/></g></svg>
 <div id="object"><img id="still" src="views/36.webp" draggable="false" alt="Stradivari speaker with a walnut baffle and ends, angled cherry panels, and four black drivers"><canvas hidden></canvas></div>
 </div>
@@ -29,6 +29,8 @@
 <h1>Stradivari</h1>
 <div class="credit">Designed by Tim Lane</div>
 <div class="materials" role="group" aria-label="Panel finishes">
+<p class="finishHint">Tap or click a panel to change its finish.</p>
+<span id="finishStatus" class="visuallyHidden" role="status" aria-live="polite"></span>
 <div class="finishHead"><label class="selectWrap">
 <select id="panels" aria-label="Choose panels to finish">
 <option value="0">Center baffle</option>

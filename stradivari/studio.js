@@ -2,7 +2,7 @@ import {view,build} from './shape.js';
 import {Vector3} from './three.core.min.js';
 const $=s=>document.querySelector(s),stage=$('#stage'),canvas=$('canvas'),still=$('#still'),obj=$('#object'),play=$('#play'),dialog=$('dialog');
 const modes={studio:[32,13,1590,0,665,-50],front:[0,5,1590,0,665,-50],side:[90,0,1590,0,665,-50],rear:[180,8,1590,0,665,-50],black:[12,6,244,0,1070,19],cherry:[40,10,400,208,805,22],walnut:[-11,7,530,24,505,64],midrange:[-9,9,369,0,931,30],radiator:[9,7,463,0,710,49],woofer:[-12,9,478,0,321,83]};
-let state=[...modes.studio],mode='studio',playing=false,draw3d,frame=0,animation,last=0,pointers=new Map(),stillId=36;
+let state=[...modes.studio],mode='studio',playing=false,draw3d,pick3d,frame=0,animation,last=0,pointers=new Map(),stillId=36,shownIndex=36,tap=null,clipFade=0;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=x=>(x%360+360)%360,reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const original=[1,0,0,0,0,0,0,1,1,0,0,0,0,0];
 let panelColors=original.slice();
@@ -18,6 +18,13 @@ function finishControls(){
  for(const b of finishes)b.setAttribute('aria-pressed',selection().every(i=>panelColors[i]===Number(b.dataset.finish)));
  $('#resetFinish').disabled=!custom();
  still.alt='Stradivari with a '+['cherry','walnut','black'][panelColors[0]]+' center baffle and four satin black drivers';
+}
+function cyclePanel(i){
+ if(!Number.isInteger(i)||i<0||i>=panelColors.length)return;
+ panels.value=String(i);
+ panelColors[i]=(panelColors[i]+1)%3;
+ refreshFinish();
+ $('#finishStatus').textContent=panels.selectedOptions[0].textContent+' · '+['Cherry','Walnut','Black'][panelColors[i]];
 }
 function refreshFinish(){
  try{localStorage.setItem('stradivari:panels',JSON.stringify(panelColors))}catch{}
@@ -49,7 +56,7 @@ function show(index){
  const src=file(index),id=src+panelColors.join('');
  if(id===stillId)return;
  stillId=id;
- const display=url=>{if(stillId===id)still.src=url};
+ const display=url=>{if(stillId===id){shownIndex=index;still.src=url}};
  if(custom())Finishes.render(index,panelColors.slice(),src).then(display).catch(()=>display(src));
  else display(src);
 }
@@ -75,7 +82,7 @@ function render(){
  const {mvp,eye}=view(az,el,scale,[x,y,z],1);
  if(draw3d&&!$('#speaker').hidden)draw3d(mvp,eye);
  stage.classList.toggle('zoom',close);
- let fade=clamp((magnify-1.08)/.86,0,1);
+ let fade=clipFade=clamp((magnify-1.08)/.86,0,1);
  obj.style.clipPath=fade?'inset('+(fade*17)+'% '+(fade*23)+'% round '+(22*fade)+'px)':'none';
  $('#shadow').style.opacity=clamp((1.13-magnify)*9,0,1);
  if(!close)shadow(mvp);
@@ -141,9 +148,21 @@ play.onclick=()=>{
 $('#notes').onclick=()=>{playing=false;update();dialog.showModal();dialog.scrollTop=0};
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)dialog.close();else if(e.target===dialog&&e.clientX>dialog.getBoundingClientRect().right)dialog.close()};
+async function pickPanel(clientX,clientY){
+ // Respect the visible crop when inspecting individual driver details.
+ const bounds=obj.getBoundingClientRect(),u=(clientX-bounds.left)/bounds.width,v=(clientY-bounds.top)/bounds.height;
+ if(u<clipFade*.23||u>=1-clipFade*.23||v<clipFade*.17||v>=1-clipFade*.17)return;
+ if(pick3d){cyclePanel(pick3d(u,v));return}
+ // The static turntable uses the original image's pixel mask, including occlusion by hardware.
+ if(!still.complete||!still.naturalWidth)return;
+ const image=still.getBoundingClientRect(),index=shownIndex;
+ try{cyclePanel(await Finishes.pick(index,(clientX-image.left)/image.width,(clientY-image.top)/image.height,file(index)))}
+ catch{/* Ignore a missing mask; the finish selector is still available. */}
+}
 stage.onpointerdown=e=>{
  if(e.button!==0)return;
- stage.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);playing=false;update();
+ tap=pointers.size===0?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+ stage.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);playing=false;animation=null;update();
 };
 const gap=()=>{const [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])};
 stage.onpointermove=e=>{
@@ -151,11 +170,23 @@ stage.onpointermove=e=>{
  const size=pointers.size===2?gap():0;
  pointers.set(e.pointerId,[e.clientX,e.clientY]);
  if(size){changeZoom(size/Math.max(1,gap()));return}
- const dx=e.clientX-old[0],dy=e.clientY-old[1],speed=245/stage.offsetWidth;
+ let dx=e.clientX-old[0],dy=e.clientY-old[1];
+ if(tap?.id===e.pointerId){
+   dx=e.clientX-tap.x;dy=e.clientY-tap.y;
+   if(Math.hypot(dx,dy)<8)return;
+   tap=null; // Movement beyond the threshold belongs to the rotation gesture.
+ }
+ const speed=245/stage.offsetWidth;
  if(dx||dy)rotate(-dx*speed,dy*speed*.6);
 };
-stage.onlostpointercapture=e=>{pointers.delete(e.pointerId);request()};
-stage.onwheel=e=>{e.preventDefault();changeZoom(Math.exp(clamp(e.deltaY*.0014,-.23,.23)))};stage.ondblclick=()=>choose('studio');
+stage.onpointerup=e=>{
+ if(tap?.id===e.pointerId && pointers.size===1 && Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<8){
+  pickPanel(e.clientX,e.clientY);
+ }
+ tap=null;pointers.delete(e.pointerId);request();
+};
+stage.onpointercancel=stage.onlostpointercapture=e=>{if(tap?.id===e.pointerId)tap=null;pointers.delete(e.pointerId);request()};
+stage.onwheel=e=>{e.preventDefault();changeZoom(Math.exp(clamp(e.deltaY*.0014,-.23,.23)))};
 window.onkeydown=e=>{
  if(dialog.open||$('#speaker').hidden||e.target===panels)return;
  const act={ArrowLeft:()=>rotate(-10,0),ArrowRight:()=>rotate(10,0),ArrowUp:()=>rotate(0,7),ArrowDown:()=>rotate(0,-7),Home:()=>choose('studio'),Escape:()=>choose('studio'),'+':()=>changeZoom(.8),'=':()=>changeZoom(.8),'-':()=>changeZoom(1.25)}[e.key];
@@ -206,11 +237,40 @@ async function start(){
  gl.enable(gl.DEPTH_TEST);
  const finishLoc=gl.getUniformLocation(program,'options[0]');
  const matLoc=gl.getUniformLocation(program,'mvp'),eyeLoc=gl.getUniformLocation(program,'eye');
+ const passLoc=gl.getUniformLocation(program,'passMode');
+ // A single-sample, one-pixel picking target. The mask pass uses the exact same
+ // depth test, geometry and panel boundaries as the visible render. Shifting
+ // the viewport puts the requested pixel inside this tiny framebuffer.
+ const pickBuffer=gl.createFramebuffer();
+ gl.bindFramebuffer(gl.FRAMEBUFFER,pickBuffer);
+ for(const [attachment,format] of [[gl.COLOR_ATTACHMENT0,gl.RGBA8],[gl.DEPTH_ATTACHMENT,gl.DEPTH_COMPONENT24]]){
+  const rb=gl.createRenderbuffer();
+  gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,format,1,1);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,attachment,gl.RENDERBUFFER,rb);
+ }
+ const pickReady=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindRenderbuffer(gl.RENDERBUFFER,null);
+ if(!pickReady)throw Error('Panel picking unavailable');
+ const pixel=new Uint8Array(4);
+ pick3d=(u,v)=>{
+  const w=canvas.width,h=canvas.height,x=Math.floor(u*w),y=h-1-Math.floor(v*h);
+  if(x<0||x>=w||y<0||y>=h)return -1;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,pickBuffer);
+  gl.viewport(-x,-y,w,h);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1i(passLoc,3);
+  gl.drawArrays(gl.TRIANGLES,0,count);
+  gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+  gl.uniform1i(passLoc,0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);
+  const label=Math.round(pixel[0]/16);
+  return label>=1&&label<=panelColors.length?label-1:-1;
+ };
  draw3d=(mvp,eye)=>{
   const size=Math.min((pointers.size||animation||playing)?920:2100,Math.round(stage.offsetWidth*Math.min(2.25,Math.max(1.35,window.devicePixelRatio))));
   if(canvas.width!==size){canvas.width=canvas.height=size;gl.viewport(0,0,size,size)}
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.uniform1iv(finishLoc,panelColors);
+  gl.uniform1i(passLoc,0);gl.uniform1iv(finishLoc,panelColors);
   gl.uniformMatrix4fv(matLoc,false,mvp.elements);gl.uniform3fv(eyeLoc,eye.toArray());
   gl.drawArrays(gl.TRIANGLES,0,count);
  };
@@ -219,7 +279,7 @@ async function start(){
  canvas.hidden=false;still.hidden=true;
 }
 function fallback(){
- draw3d=null;canvas.hidden=true;still.hidden=false;render();
+ pick3d=null;draw3d=null;canvas.hidden=true;still.hidden=false;render();
  let next=0;
  function preload(){if(next>=36)return;let i=new Image();i.onload=i.onerror=preload;i.src=file(next++)}
  preload();preload();
