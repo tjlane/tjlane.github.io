@@ -98,18 +98,30 @@ const Finishes = (() => {
   async function render(index, options, baseURL) {
     const picks = Uint8Array.from(defaults, (d,i) => {
       const finish = options[i] ?? d;
-      return finish === d ? 0 : finish === 2 ? 2 : 1;
+      return finish === d ? 0 : finish >= 2 ? finish : 1;
     });
     if (!picks.some(Boolean)) return baseURL;
     const {base, veneer, dark, labels, width, height} = await frame(index,baseURL);
     const result = new Uint32Array(base);
+    const resultRGBA = new Uint8ClampedArray(result.buffer);
+    const baseRGBA = new Uint8ClampedArray(base.buffer);
+    const veneerRGBA = new Uint8ClampedArray(veneer.buffer);
     let changed = false;
     for (let i=0; i<labels.length; ++i) {
       const panel = labels[i];
       if (!panel) continue;
       const choice = picks[panel-1];
       if (!choice) continue;
-      result[i] = choice === 1 ? veneer[i] : dark[i];
+      if (choice === 3) {
+        // Walnut is already in the base image for the baffle/ends and in the
+        // alternate veneer layer for the other panels. Stain the walnut only.
+        const walnut = defaults[panel-1] === 1 ? baseRGBA : veneerRGBA;
+        const j = i*4;
+        resultRGBA[j] = walnut[j]*.68;
+        resultRGBA[j+1] = walnut[j+1]*.62;
+        resultRGBA[j+2] = walnut[j+2]*.55;
+        resultRGBA[j+3] = walnut[j+3];
+      } else result[i] = choice === 1 ? veneer[i] : dark[i];
       changed = true;
     }
     if (!changed) return baseURL;

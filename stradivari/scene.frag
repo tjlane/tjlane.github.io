@@ -55,7 +55,7 @@ void main(){
    int finish=options[panel];
    if(passMode==1)finish=(panel==0||panel==7||panel==8)?0:1;
    if(passMode==2)finish=2;
-   bool dark=finish==1;
+   bool dark=finish==1||finish==3;
    if(m==14){
       float arch=atan((p.z-9.)/55.,(abs(p.x)-306.)/44.);
       uv.x=(p.x>0.?.82:.18)+arch*.075;
@@ -88,6 +88,8 @@ void main(){
      c=vec3(.125,.123,.125)*(.22+light*.78)*shade+.61*gloss*warm;
      c+=vec3(.025,.023,.02)*h*sweep+grain*.012;
    }else c+=grain*.024;
+   // A darker warm stain on the same walnut grain; match the fallback renderer.
+   if(finish==3)c*=vec3(.68,.62,.55);
  }else if(m==4){
    // Binding posts on the crossover box
    float level=env(R)*.72+.19+key*.24;

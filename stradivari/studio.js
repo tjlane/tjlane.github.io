@@ -5,10 +5,13 @@ const modes={studio:[32,13,1590,0,665,-50],front:[0,5,1590,0,665,-50],side:[90,0
 let state=[...modes.studio],mode='studio',playing=false,draw3d,pick3d,frame=0,animation,last=0,pointers=new Map(),stillId=36,shownIndex=36,tap=null,clipFade=0;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=x=>(x%360+360)%360,reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const original=[1,0,0,0,0,0,0,1,1,0,0,0,0,0];
+// Keep the original numeric IDs so saved projects remain compatible.
+const finishNames=['Cherry','Walnut','Black','Dark stained walnut'];
+const finishCycle=[0,1,3,2];
 let panelColors=original.slice();
 try{
  const saved=JSON.parse(localStorage.getItem('stradivari:panels'));
- if(Array.isArray(saved)&&saved.length===14&&saved.every(v=>[0,1,2].includes(v)))panelColors=saved;
+ if(Array.isArray(saved)&&saved.length===14&&saved.every(v=>finishCycle.includes(v)))panelColors=saved;
 }catch{}
 const file=index=>'views/'+String(index).padStart(2,'0')+'.webp';
 const panels=$('#panels'),finishes=[...document.querySelectorAll('[data-finish]')];
@@ -17,14 +20,14 @@ const custom=()=>panelColors.some((v,i)=>original[i]!==v);
 function finishControls(){
  for(const b of finishes)b.setAttribute('aria-pressed',selection().every(i=>panelColors[i]===Number(b.dataset.finish)));
  $('#resetFinish').disabled=!custom();
- still.alt='Stradivari with a '+['cherry','walnut','black'][panelColors[0]]+' center baffle and four satin black drivers';
+ still.alt='Stradivari with a '+finishNames[panelColors[0]].toLowerCase()+' center baffle and four satin black drivers';
 }
 function cyclePanel(i){
  if(!Number.isInteger(i)||i<0||i>=panelColors.length)return;
  panels.value=String(i);
- panelColors[i]=(panelColors[i]+1)%3;
+ panelColors[i]=finishCycle[(finishCycle.indexOf(panelColors[i])+1)%finishCycle.length];
  refreshFinish();
- $('#finishStatus').textContent=panels.selectedOptions[0].textContent+' · '+['Cherry','Walnut','Black'][panelColors[i]];
+ $('#finishStatus').textContent=panels.selectedOptions[0].textContent+' · '+finishNames[panelColors[i]];
 }
 function refreshFinish(){
  try{localStorage.setItem('stradivari:panels',JSON.stringify(panelColors))}catch{}
